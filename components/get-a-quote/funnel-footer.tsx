@@ -17,6 +17,7 @@ export default function FunnelFooter() {
           <div>
             <Image
               src="/brand/pipeco-logo.png"
+          unoptimized
               alt={siteConfig.businessName}
               width={247}
               height={120}

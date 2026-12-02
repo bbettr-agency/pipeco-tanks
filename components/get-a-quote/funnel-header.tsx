@@ -22,6 +22,7 @@ export default function FunnelHeader() {
       <Container className="flex h-16 items-center justify-between gap-4 md:h-20">
         <Image
           src="/brand/pipeco-logo.png"
+          unoptimized
           alt={siteConfig.businessName}
           width={247}
           height={120}

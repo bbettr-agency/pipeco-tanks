@@ -122,9 +122,12 @@ export function FunnelProvider({ children }: { children: ReactNode }) {
   const goToEnquiry = useCallback(() => {
     const el = document.getElementById(ENQUIRY_ANCHOR);
     if (!el) return;
-    el.scrollIntoView({
+    // Exact offset below the sticky funnel header (independent of the site's
+    // global scroll-padding, which is sized for the larger site header).
+    const header = document.querySelector("header")?.getBoundingClientRect().height ?? 64;
+    window.scrollTo({
+      top: el.getBoundingClientRect().top + window.scrollY - header,
       behavior: prefersReducedMotion() ? "auto" : "smooth",
-      block: "start",
     });
     // Move focus to the form heading for keyboard / screen-reader users.
     const heading = el.querySelector<HTMLElement>("[data-enquiry-focus]");
@@ -185,11 +188,15 @@ export function EnquiryLink({
   const ctx = useContext(FunnelContext);
   const goToEnquiry =
     ctx?.goToEnquiry ??
-    (() =>
-      document.getElementById(ENQUIRY_ANCHOR)?.scrollIntoView({
+    (() => {
+      const el = document.getElementById(ENQUIRY_ANCHOR);
+      if (!el) return;
+      const header = document.querySelector("header")?.getBoundingClientRect().height ?? 64;
+      window.scrollTo({
+        top: el.getBoundingClientRect().top + window.scrollY - header,
         behavior: prefersReducedMotion() ? "auto" : "smooth",
-        block: "start",
-      }));
+      });
+    });
   return (
     <a
       href={`#${ENQUIRY_ANCHOR}`}

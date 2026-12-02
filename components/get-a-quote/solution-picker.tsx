@@ -1,6 +1,5 @@
 "use client";
 
-import Image from "next/image";
 import { ArrowRight, Check, MessageCircleQuestion } from "lucide-react";
 
 import Container from "@/components/layout/container";
@@ -9,6 +8,7 @@ import { Reveal } from "@/engine/motion";
 import { funnelSolutions } from "@/config/funnel-config";
 import { cn } from "@/utils/cn";
 import { useFunnel } from "./funnel-context";
+import FunnelImage from "./funnel-image";
 
 /**
  * 03 — Product & solution selection. Choosing a card preselects it in the
@@ -21,7 +21,7 @@ export default function SolutionPicker() {
 
   return (
     <section className="bg-paper">
-      <Container className="py-20 md:py-28">
+      <Container className="py-16 md:py-28">
         <Reveal>
           <SectionIntro
             overline="Products & solutions"
@@ -30,7 +30,7 @@ export default function SolutionPicker() {
           />
         </Reveal>
 
-        <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4 lg:gap-6">
+        <div className="mt-10 grid gap-4 sm:grid-cols-2 sm:gap-5 md:mt-12 lg:grid-cols-4 lg:gap-6">
           {cards.map((s, i) => {
             const selected = values.solution === s.value;
             return (
@@ -43,14 +43,13 @@ export default function SolutionPicker() {
                       : "border-ink/[0.08] hover:border-forest-base/30"
                   )}
                 >
-                  <div className="relative aspect-[16/10] overflow-hidden bg-shell">
+                  <div className="relative aspect-[4/3] overflow-hidden bg-shell sm:aspect-[16/11]">
                     {s.image ? (
-                      <Image
-                        src={s.image}
+                      <FunnelImage
+                        img={s.image}
                         alt={s.alt}
-                        fill
-                        sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"
-                        className="object-cover transition-transform duration-700 ease-house group-hover:scale-[1.03] motion-reduce:transition-none"
+                        sizes="(min-width: 1280px) 290px, (min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"
+                        className="transition-transform duration-700 ease-house group-hover:scale-[1.03] motion-reduce:transition-none"
                       />
                     ) : (
                       // Text-led treatment — no photograph that would misrepresent the range.
@@ -70,11 +69,11 @@ export default function SolutionPicker() {
                       </span>
                     )}
                   </div>
-                  <div className="flex flex-1 flex-col p-6">
+                  <div className="flex flex-1 flex-col p-5 sm:p-6">
                     <span className="font-display text-sm font-semibold tabular-nums text-brass-dark">
                       {String(i + 1).padStart(2, "0")}
                     </span>
-                    <h3 className="mt-2 font-display text-xl font-bold leading-tight tracking-tight text-forest-base">
+                    <h3 className="mt-2 font-display text-xl font-bold leading-tight tracking-tight text-forest-base lg:min-h-[3.1rem]">
                       {s.label}
                     </h3>
                     <p className="mt-3 flex-1 font-body text-[15px] leading-7 text-ink/70">
@@ -86,7 +85,7 @@ export default function SolutionPicker() {
                       aria-pressed={selected}
                       aria-label={`Get a quote for ${s.label}`}
                       className={cn(
-                        "mt-6 inline-flex items-center justify-between gap-3 rounded-[2px] border px-4 py-3 font-display text-sm font-semibold transition-colors duration-200 ease-house focus:outline-none focus-visible:ring-2 focus-visible:ring-brass focus-visible:ring-offset-2",
+                        "mt-6 inline-flex min-h-[48px] items-center justify-between gap-3 rounded-[2px] border px-4 py-3 font-display text-sm font-semibold transition-colors duration-200 ease-house focus:outline-none focus-visible:ring-2 focus-visible:ring-brass focus-visible:ring-offset-2",
                         selected
                           ? "border-forest-base bg-forest-base text-white hover:bg-forest-dark"
                           : "border-forest-base/20 text-forest-base hover:border-forest-base hover:bg-forest-base hover:text-white"
@@ -130,7 +129,7 @@ export default function SolutionPicker() {
               type="button"
               onClick={() => selectSolution("not-sure")}
               aria-pressed={values.solution === "not-sure"}
-              className="inline-flex shrink-0 items-center justify-center gap-2.5 rounded-[2px] border border-white/30 px-5 py-3 font-display text-sm font-semibold text-white transition-colors duration-200 ease-house hover:border-white/70 hover:bg-white/10 focus:outline-none focus-visible:ring-2 focus-visible:ring-brass focus-visible:ring-offset-2 focus-visible:ring-offset-forest-dark"
+              className="inline-flex min-h-[48px] shrink-0 items-center justify-center gap-2.5 rounded-[2px] border border-white/30 px-5 py-3 font-display text-sm font-semibold text-white transition-colors duration-200 ease-house hover:border-white/70 hover:bg-white/10 focus:outline-none focus-visible:ring-2 focus-visible:ring-brass focus-visible:ring-offset-2 focus-visible:ring-offset-forest-dark"
             >
               Ask for advice
               <ArrowRight className="h-4 w-4" />

@@ -1,6 +1,5 @@
 import { Mail, Phone } from "lucide-react";
 
-import Container from "@/components/layout/container";
 import { ENQUIRY_ANCHOR, funnelContact } from "@/config/funnel-config";
 import FunnelForm from "./funnel-form";
 
@@ -20,10 +19,10 @@ export default function EnquirySection() {
       aria-labelledby="enquiry-heading"
       className="bg-forest-deepest text-white"
     >
-      <Container className="py-16 md:py-24">
-        <div className="grid gap-10 lg:grid-cols-12 lg:gap-16">
-          <div className="lg:col-span-5 lg:pt-4">
-            <div className="mb-5 flex items-center gap-3">
+      <div className="mx-auto w-full max-w-7xl px-4 py-14 sm:px-6 md:py-24 lg:px-10">
+        <div className="grid gap-9 lg:grid-cols-12 lg:gap-14">
+          <div className="px-2 text-center sm:px-0 lg:col-span-5 lg:pt-6 lg:text-left">
+            <div className="mb-5 flex items-center justify-center gap-3 lg:justify-start">
               <span aria-hidden className="h-px w-10 bg-brass" />
               <span className="font-body text-sm font-medium text-sage">Project enquiry</span>
             </div>
@@ -31,16 +30,16 @@ export default function EnquirySection() {
               id="enquiry-heading"
               tabIndex={-1}
               data-enquiry-focus
-              className="font-display text-4xl font-bold leading-[1.06] tracking-tightest focus:outline-none md:text-5xl"
+              className="font-display text-[2.1rem] font-bold leading-[1.06] tracking-tightest focus:outline-none sm:text-4xl md:text-5xl"
             >
               Request a project quote.
             </h2>
-            <p className="mt-6 max-w-md font-body text-lg leading-8 text-white/70">
+            <p className="mx-auto mt-5 max-w-md font-body text-[17px] leading-7 text-white/75 md:text-lg md:leading-8 lg:mx-0">
               Three short steps. Tell us what you need and where, and our team will
               be in touch to discuss your project.
             </p>
 
-            <ul className="mt-8 space-y-3.5">
+            <ul className="mt-8 hidden space-y-3.5 text-left lg:block">
               {reassurance.map((r) => (
                 <li key={r} className="flex gap-3 font-body leading-7 text-white/75">
                   <span aria-hidden className="mt-3 h-px w-4 shrink-0 bg-brass" />
@@ -49,16 +48,16 @@ export default function EnquirySection() {
               ))}
             </ul>
 
-            <div className="mt-10 hidden border-t border-white/12 pt-8 lg:block">
+            <div className="mt-10 hidden border-t border-white/15 pt-8 lg:block">
               <p className="font-body text-sm text-white/50">Prefer to talk to us directly?</p>
-              <div className="mt-4 space-y-3 font-body">
-                <a href={tel} className="flex items-center gap-3 text-white transition-colors hover:text-brass-light">
+              <div className="mt-3 font-body">
+                <a href={tel} className="flex min-h-[44px] items-center gap-3 text-white transition-colors hover:text-brass-light">
                   <Phone className="h-4 w-4 text-sage" strokeWidth={1.75} />
                   {funnelContact.phoneDisplay}
                 </a>
                 <a
                   href={`mailto:${funnelContact.email}`}
-                  className="flex items-center gap-3 text-white transition-colors hover:text-brass-light"
+                  className="flex min-h-[44px] items-center gap-3 text-white transition-colors hover:text-brass-light"
                 >
                   <Mail className="h-4 w-4 text-sage" strokeWidth={1.75} />
                   {funnelContact.email}
@@ -68,10 +67,11 @@ export default function EnquirySection() {
           </div>
 
           <div className="lg:col-span-7">
+            {/* Generous card width; equal 16px gutters on phones. */}
             <FunnelForm />
           </div>
         </div>
-      </Container>
+      </div>
     </section>
   );
 }

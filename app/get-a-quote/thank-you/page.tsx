@@ -48,7 +48,7 @@ export default function FunnelThankYouPage() {
           </p>
         </div>
 
-        <div className="mx-auto mt-14 max-w-3xl border-t border-white/12 pt-10">
+        <div className="mx-auto mt-14 max-w-3xl border-t border-white/15 pt-10">
           <h2 className="font-display text-sm font-semibold uppercase tracking-[0.16em] text-sage">
             What happens next?
           </h2>
