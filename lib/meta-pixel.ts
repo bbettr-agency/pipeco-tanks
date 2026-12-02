@@ -76,3 +76,28 @@ export function trackLead(eventID: string): void {
   if (!window.fbq) return;
   window.fbq("track", "Lead", {}, { eventID });
 }
+
+/**
+ * Standard ViewContent (paid-ads funnel). Caller guarantees consent and fires
+ * at most once per funnel visit. No parameters beyond a non-PII content name.
+ */
+export function trackViewContent(contentName: string): void {
+  if (!pixelAllowed()) return;
+  loadPixel();
+  if (!window.fbq) return;
+  window.fbq("track", "ViewContent", { content_name: contentName });
+}
+
+/**
+ * Custom event (e.g. `FormStart`). Caller guarantees consent and once-only
+ * firing. Never pass personal data in `params`.
+ */
+export function trackCustom(
+  name: string,
+  params: Record<string, string> = {}
+): void {
+  if (!pixelAllowed()) return;
+  loadPixel();
+  if (!window.fbq) return;
+  window.fbq("trackCustom", name, params);
+}

@@ -26,6 +26,8 @@ type ConsentContextValue = {
   consent: ConsentState;
   /** True once the stored choice has been read on the client. */
   ready: boolean;
+  /** True while the consent banner is on screen (e.g. to keep sticky UI clear). */
+  bannerOpen: boolean;
   grant: () => void;
   deny: () => void;
   reopen: () => void;
@@ -72,8 +74,15 @@ export function ConsentProvider({ children }: { children: ReactNode }) {
   const reopen = useCallback(() => setShowBanner(true), []);
 
   const value = useMemo<ConsentContextValue>(
-    () => ({ consent, ready, grant, deny, reopen }),
-    [consent, ready, grant, deny, reopen]
+    () => ({
+      consent,
+      ready,
+      bannerOpen: ready && showBanner,
+      grant,
+      deny,
+      reopen,
+    }),
+    [consent, ready, showBanner, grant, deny, reopen]
   );
 
   return (

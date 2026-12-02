@@ -10,6 +10,7 @@ import SiteHeader from "@/components/site-header";
 import SiteFooter from "@/components/site-footer";
 import { ConsentProvider } from "@/components/analytics/consent";
 import MetaPixel from "@/components/analytics/meta-pixel";
+import HideOnFunnel from "@/components/layout/hide-on-funnel";
 
 const display = Archivo({
   subsets: ["latin"],
@@ -53,9 +54,13 @@ export default function RootLayout({
       <body className="bg-white text-ink antialiased">
         <ConsentProvider>
           <MotionProvider>
-            <SiteHeader />
+            <HideOnFunnel>
+              <SiteHeader />
+            </HideOnFunnel>
             {children}
-            <SiteFooter />
+            <HideOnFunnel>
+              <SiteFooter />
+            </HideOnFunnel>
           </MotionProvider>
           <Suspense fallback={null}>
             <MetaPixel />

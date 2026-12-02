@@ -646,11 +646,11 @@ export default function QuoteForm() {
 const inputBase =
   "w-full rounded-[3px] border bg-white px-4 py-3 font-body text-[15px] text-ink placeholder:text-graphite/45 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-brass/70 focus-visible:border-brass";
 
-function inputCls(hasError: boolean) {
+export function inputCls(hasError: boolean) {
   return cn(inputBase, hasError ? "border-red-500" : "border-forest-base/15");
 }
 
-function Field({
+export function Field({
   id,
   label,
   error,
