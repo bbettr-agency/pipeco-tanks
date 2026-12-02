@@ -9,6 +9,21 @@ import {
   solutionLabel,
   WEBHOOK_ENV_VAR,
 } from "@/config/quote-config";
+import { analyticsConfig } from "@/config/analytics-config";
+
+/**
+ * PREVIEW-ONLY test submissions. On a Vercel Preview deployment
+ * (VERCEL_ENV === "preview", set by Vercel — never on Production) the route
+ * validates the basics and returns a fake success WITHOUT contacting the GHL
+ * webhook, so funnel and website forms can be reviewed end-to-end with no
+ * contacts, opportunities or emails created. As a second guard it is refused
+ * on any production hostname. Production and local `next start` are unaffected.
+ */
+function isPreviewTestMode(req: NextRequest): boolean {
+  if (process.env.VERCEL_ENV !== "preview") return false;
+  const host = (req.headers.get("host") ?? "").split(":")[0].toLowerCase();
+  return !(analyticsConfig.allowedHosts as readonly string[]).includes(host);
+}
 
 /**
  * The ONLY destination for website leads: the PIPECO GHL inbound webhook.
@@ -82,6 +97,19 @@ export async function POST(req: NextRequest) {
   // forwarding, so the bot sees no error to adapt to.
   if (clean(raw?.[HONEYPOT_FIELD], 100)) {
     return NextResponse.json({ ok: true });
+  }
+
+  if (isPreviewTestMode(req)) {
+    const missing = ["name", "email", "phone"].filter((k) => !clean(raw?.[k], 200));
+    if (!EMAIL_RE.test(clean(raw?.email, 200))) missing.push("email");
+    if (!(raw?.consent === true || raw?.consent === "true")) missing.push("consent");
+    if (missing.length) {
+      return NextResponse.json(
+        { error: "Please complete all required fields correctly.", fields: missing },
+        { status: 422 }
+      );
+    }
+    return NextResponse.json({ ok: true, enquiryId: randomUUID(), preview: true });
   }
 
   // Solution is optional context from a solution-page CTA. Only accept a known

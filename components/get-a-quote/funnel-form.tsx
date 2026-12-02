@@ -17,7 +17,7 @@ import {
   timelines,
   timelineValues,
 } from "@/config/funnel-config";
-import { submitFunnelEnquiry, FUNNEL_MOCK } from "@/lib/funnel-submit";
+import { submitFunnelEnquiry, FUNNEL_MOCK, IS_VERCEL_PREVIEW } from "@/lib/funnel-submit";
 import { cn } from "@/utils/cn";
 import { useFunnel, type FunnelValues } from "./funnel-context";
 
@@ -157,7 +157,6 @@ export default function FunnelForm() {
       timeline: values.timeline,
       requirements: values.requirements.trim(),
       name: values.name.trim(),
-      company: values.company.trim(),
       email: values.email.trim(),
       phone: values.phone.trim(),
       consent: values.consent,
@@ -249,10 +248,10 @@ export default function FunnelForm() {
         Project enquiry form
       </h3>
 
-      {FUNNEL_MOCK && (
+      {(FUNNEL_MOCK || IS_VERCEL_PREVIEW) && (
         <p className="mb-6 rounded-[2px] border border-dashed border-brass/60 bg-brass/[0.07] px-3 py-2 font-body text-xs leading-5 text-ink/70">
-          <strong>Local preview – mock submission.</strong> Nothing is sent to GHL, email,
-          webhooks or Meta. Add <code>?mock=fail</code> to test a failed submission.
+          <strong>Preview – test submissions only.</strong> Nothing is sent to GHL, email,
+          webhooks or Meta.{FUNNEL_MOCK && <> Add <code>?mock=fail</code> to test a failed submission.</>}
         </p>
       )}
 
@@ -468,33 +467,21 @@ export default function FunnelForm() {
                 .filter(Boolean)
                 .join(" · ")}
             />
+            <Field id={fid("name")} label="Full name" error={errors.name}>
+              <input
+                id={fid("name")}
+                name="name"
+                type="text"
+                autoComplete="name"
+                maxLength={FIELD_LIMITS.name}
+                value={values.name}
+                onChange={(e) => set("name", e.target.value)}
+                aria-invalid={!!errors.name}
+                aria-describedby={describe("name")}
+                className={inputCls(!!errors.name)}
+              />
+            </Field>
             <div className="grid gap-5 sm:grid-cols-2">
-              <Field id={fid("name")} label="Full name" error={errors.name}>
-                <input
-                  id={fid("name")}
-                  name="name"
-                  type="text"
-                  autoComplete="name"
-                  maxLength={FIELD_LIMITS.name}
-                  value={values.name}
-                  onChange={(e) => set("name", e.target.value)}
-                  aria-invalid={!!errors.name}
-                  aria-describedby={describe("name")}
-                  className={inputCls(!!errors.name)}
-                />
-              </Field>
-              <Field id={fid("company")} label="Company name" optional>
-                <input
-                  id={fid("company")}
-                  name="company"
-                  type="text"
-                  autoComplete="organization"
-                  maxLength={120}
-                  value={values.company}
-                  onChange={(e) => set("company", e.target.value)}
-                  className={inputCls(false)}
-                />
-              </Field>
               <Field id={fid("email")} label="Email address" error={errors.email}>
                 <input
                   id={fid("email")}

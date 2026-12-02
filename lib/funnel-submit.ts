@@ -12,7 +12,7 @@
  * path (entered data is kept; the visitor can retry).
  *
  * LIVE: posts to the existing /api/quote route. Server-side handling of the
- * funnel-only fields (timeline, company, attribution, source mapping) is the
+ * funnel-only fields (timeline, attribution, source mapping) is the
  * Phase 4 integration step and must be completed before launch.
  */
 import type { Attribution } from "./funnel-attribution";
@@ -20,6 +20,12 @@ import type { Attribution } from "./funnel-attribution";
 export const FUNNEL_MOCK =
   process.env.NODE_ENV !== "production" &&
   process.env.NEXT_PUBLIC_FUNNEL_LIVE !== "1";
+
+/**
+ * True on Vercel Preview deployments (Vercel exposes NEXT_PUBLIC_VERCEL_ENV).
+ * Display-only: the actual safety guard is server-side in /api/quote.
+ */
+export const IS_VERCEL_PREVIEW = process.env.NEXT_PUBLIC_VERCEL_ENV === "preview";
 
 export type FunnelPayload = {
   /** Server maps this to the "PIPECO Marketing Funnel" source (never trusted as a label). */
@@ -33,7 +39,6 @@ export type FunnelPayload = {
   timeline: string;
   requirements: string;
   name: string;
-  company: string;
   email: string;
   phone: string;
   consent: boolean;

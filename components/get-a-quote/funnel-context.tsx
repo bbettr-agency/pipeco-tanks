@@ -24,7 +24,6 @@ export type FunnelValues = {
   timeline: string;
   requirements: string;
   name: string;
-  company: string;
   email: string;
   phone: string;
   consent: boolean;
@@ -38,7 +37,6 @@ export const EMPTY_VALUES: FunnelValues = {
   timeline: "",
   requirements: "",
   name: "",
-  company: "",
   email: "",
   phone: "",
   consent: false,
