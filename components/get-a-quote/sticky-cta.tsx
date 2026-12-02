@@ -63,7 +63,7 @@ export default function StickyCta() {
         <a
           href={`tel:${funnelContact.phone.replace(/\s+/g, "")}`}
           aria-label={`Call Pipeco on ${funnelContact.phoneDisplay}`}
-          className="flex h-12 w-12 shrink-0 items-center justify-center rounded-[2px] border border-white/25 text-white transition-colors hover:bg-white/10 focus:outline-none focus-visible:ring-2 focus-visible:ring-brass"
+          className="flex h-12 w-12 shrink-0 items-center justify-center rounded-[10px] border border-white/25 text-white transition-colors hover:bg-white/10 focus:outline-none focus-visible:ring-2 focus-visible:ring-brass"
         >
           <Phone className="h-5 w-5" strokeWidth={1.75} />
         </a>

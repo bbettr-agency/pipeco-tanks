@@ -33,10 +33,10 @@ export default function FunnelHeader() {
         <div className="flex items-center gap-3 md:gap-6">
           <a
             href={`tel:${funnelContact.phone.replace(/\s+/g, "")}`}
-            className="group inline-flex items-center gap-2 rounded-[2px] font-body text-[15px] font-medium text-forest-base transition-colors hover:text-forest-muted focus:outline-none focus-visible:ring-2 focus-visible:ring-brass"
+            className="group inline-flex items-center gap-2 rounded-[10px] font-body text-[15px] font-medium text-forest-base transition-colors hover:text-forest-muted focus:outline-none focus-visible:ring-2 focus-visible:ring-brass"
             aria-label={`Call Pipeco on ${funnelContact.phoneDisplay}`}
           >
-            <span className="flex h-10 w-10 items-center justify-center rounded-[2px] border border-forest-base/15 transition-colors group-hover:border-forest-base/40 md:h-auto md:w-auto md:border-0">
+            <span className="flex h-10 w-10 items-center justify-center rounded-[10px] border border-forest-base/15 transition-colors group-hover:border-forest-base/40 md:h-auto md:w-auto md:border-0">
               <Phone className="h-[18px] w-[18px] text-forest-muted" strokeWidth={1.75} />
             </span>
             <span className="hidden sm:inline">{funnelContact.phoneDisplay}</span>

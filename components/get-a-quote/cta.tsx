@@ -8,7 +8,7 @@ import { EnquiryLink } from "./funnel-context";
 
 /** Same classes as the site's primary <Button> (brass = the quote action). */
 export const primaryCta =
-  "group inline-flex items-center justify-center gap-2.5 rounded-[2px] bg-brass font-display font-semibold tracking-tight text-ink transition-[background-color,border-color,color] duration-200 ease-house hover:bg-brass-dark hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-brass focus-visible:ring-offset-2";
+  "group inline-flex items-center justify-center gap-2.5 rounded-[10px] bg-brass font-display font-semibold tracking-tight text-ink transition-[background-color,border-color,color] duration-200 ease-house hover:bg-brass-dark hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-brass focus-visible:ring-offset-2";
 
 const sizes = {
   md: "px-5 py-2.5 text-sm",

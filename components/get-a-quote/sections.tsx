@@ -123,7 +123,7 @@ export function TrustStrip() {
                   i === 2 && "lg:border-l lg:border-ink/[0.07]"
                 )}
               >
-                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[2px] bg-mint text-forest-base">
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[10px] bg-mint text-forest-base">
                   <Icon className="h-5 w-5" strokeWidth={1.6} />
                 </span>
                 <div>
@@ -156,7 +156,7 @@ export function FunnelIndustries() {
                 description="If your site depends on stored water, we can help. Pipeco storage is supplied and installed for:"
               />
             </Reveal>
-            <div className="relative mt-10 hidden aspect-[4/3] overflow-hidden rounded-[4px] lg:block">
+            <div className="relative mt-10 hidden aspect-[4/3] overflow-hidden rounded-[16px] lg:block">
               <FunnelImage
                 img={{ name: "industries-elevated", widths: [960] }}
                 alt="Pipeco pressed steel sectional water tank on an elevated steel stand"
@@ -217,7 +217,7 @@ export function FunnelProjects() {
             >
               <div
                 className={cn(
-                  "relative overflow-hidden rounded-[4px] bg-shell",
+                  "relative overflow-hidden rounded-[16px] bg-shell",
                   i < 2 ? "h-[24rem] lg:h-[30rem]" : "aspect-[4/3]"
                 )}
               >
@@ -263,9 +263,9 @@ export function FunnelWhy() {
                   as="li"
                   preset="fadeUpItem"
                   index={i}
-                  className="flex gap-4 rounded-[4px] bg-white p-5 sm:flex-col sm:gap-0 sm:p-7"
+                  className="flex gap-4 rounded-[16px] bg-white p-5 sm:flex-col sm:gap-0 sm:p-7"
                 >
-                  <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-[2px] bg-forest-base text-white">
+                  <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-[10px] bg-forest-base text-white">
                     <Icon className="h-5 w-5" strokeWidth={1.6} />
                   </span>
                   <div>
@@ -304,7 +304,7 @@ export function FunnelProcess() {
               as="li"
               preset="fadeUpItem"
               index={i}
-              className="relative flex gap-4 rounded-[4px] border border-forest-base/15 bg-paper p-5 md:block md:p-7"
+              className="relative flex gap-4 rounded-[16px] border border-forest-base/15 bg-paper p-5 md:block md:p-7"
             >
               <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-forest-base font-display text-sm font-bold tabular-nums text-white">
                 {String(i + 1).padStart(2, "0")}

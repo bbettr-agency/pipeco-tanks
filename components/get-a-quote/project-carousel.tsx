@@ -45,7 +45,7 @@ export default function ProjectCarousel({ className }: { className?: string }) {
             aria-roledescription="slide"
             aria-label={`${i + 1} of ${total}`}
           >
-            <div className="relative aspect-[4/3] overflow-hidden rounded-[4px] bg-shell">
+            <div className="relative aspect-[4/3] overflow-hidden rounded-[16px] bg-shell">
               <FunnelImage img={p.img} alt={p.alt} sizes="100vw" />
             </div>
             <figcaption className="mt-3 font-body text-sm text-graphite">{p.caption}</figcaption>
@@ -74,7 +74,7 @@ export default function ProjectCarousel({ className }: { className?: string }) {
             onClick={() => go(Math.max(0, active - 1))}
             disabled={active === 0}
             aria-label="Previous photo"
-            className="flex h-11 w-11 items-center justify-center rounded-[2px] border border-forest-base/20 text-forest-base transition-colors hover:bg-forest-base hover:text-white disabled:opacity-35 disabled:hover:bg-transparent disabled:hover:text-forest-base"
+            className="flex h-11 w-11 items-center justify-center rounded-[10px] border border-forest-base/20 text-forest-base transition-colors hover:bg-forest-base hover:text-white disabled:opacity-35 disabled:hover:bg-transparent disabled:hover:text-forest-base"
           >
             <ChevronLeft className="h-5 w-5" />
           </button>
@@ -83,7 +83,7 @@ export default function ProjectCarousel({ className }: { className?: string }) {
             onClick={() => go(Math.min(total - 1, active + 1))}
             disabled={active === total - 1}
             aria-label="Next photo"
-            className="flex h-11 w-11 items-center justify-center rounded-[2px] border border-forest-base/20 text-forest-base transition-colors hover:bg-forest-base hover:text-white disabled:opacity-35 disabled:hover:bg-transparent disabled:hover:text-forest-base"
+            className="flex h-11 w-11 items-center justify-center rounded-[10px] border border-forest-base/20 text-forest-base transition-colors hover:bg-forest-base hover:text-white disabled:opacity-35 disabled:hover:bg-transparent disabled:hover:text-forest-base"
           >
             <ChevronRight className="h-5 w-5" />
           </button>

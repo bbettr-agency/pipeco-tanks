@@ -81,7 +81,7 @@ const stepOf = (k: FieldKey) => STEPS.findIndex((s) => s.fields.includes(k));
 /** 16px text (no iOS zoom), 52px tall, full width. */
 const inputCls = (err: boolean) =>
   cn(
-    "block min-h-[52px] w-full rounded-[3px] border bg-white px-4 py-3 font-body text-base text-ink placeholder:text-graphite/45 transition-colors focus:outline-none focus-visible:border-brass focus-visible:ring-2 focus-visible:ring-brass/60 disabled:bg-shell/60 disabled:text-graphite/50",
+    "block min-h-[52px] w-full rounded-[10px] border bg-white px-4 py-3 font-body text-base text-ink placeholder:text-graphite/45 transition-colors focus:outline-none focus-visible:border-brass focus-visible:ring-2 focus-visible:ring-brass/60 disabled:bg-shell/60 disabled:text-graphite/50",
     err ? "border-red-500" : "border-forest-base/20"
   );
 
@@ -224,7 +224,7 @@ export default function FunnelForm() {
 
   if (status === "success") {
     return (
-      <div role="status" aria-live="polite" className="flex flex-col items-center rounded-[4px] bg-white px-6 py-12 text-center shadow-plate">
+      <div role="status" aria-live="polite" className="flex flex-col items-center rounded-[20px] bg-white px-6 py-12 text-center shadow-plate">
         <span className="flex h-12 w-12 items-center justify-center rounded-full bg-forest-base text-white">
           <Check className="h-6 w-6" />
         </span>
@@ -252,7 +252,7 @@ export default function FunnelForm() {
       noValidate
       aria-labelledby={fid("title")}
       aria-describedby={serverError ? fid("form-error") : undefined}
-      className="relative overflow-hidden rounded-[4px] bg-white text-ink shadow-plate"
+      className="relative overflow-hidden rounded-[20px] bg-white text-ink shadow-plate"
     >
       {/* Animated progress bar along the card's top edge */}
       <div aria-hidden className="absolute inset-x-0 top-0 h-1 bg-forest-base/10">
@@ -264,7 +264,7 @@ export default function FunnelForm() {
 
       <div className="px-5 pb-6 pt-7 sm:px-8 sm:pb-8 sm:pt-9 lg:px-10">
         {(FUNNEL_MOCK || IS_VERCEL_PREVIEW) && (
-          <p className="mb-6 rounded-[2px] border border-dashed border-brass/60 bg-brass/[0.07] px-3 py-2 font-body text-xs leading-5 text-ink/70">
+          <p className="mb-6 rounded-[10px] border border-dashed border-brass/60 bg-brass/[0.07] px-3 py-2 font-body text-xs leading-5 text-ink/70">
             <strong>Preview – test submissions only.</strong> Nothing is sent to GHL, email, webhooks or Meta.
             {FUNNEL_MOCK && <> Add <code>?mock=fail</code> to test a failed submission.</>}
           </p>
@@ -360,7 +360,7 @@ export default function FunnelForm() {
                         <label
                           key={s.value}
                           className={cn(
-                            "flex min-h-[56px] cursor-pointer items-center gap-3 rounded-[3px] border-2 px-4 py-3 font-body text-base transition-colors duration-200 focus-within:ring-2 focus-within:ring-brass/60",
+                            "flex min-h-[56px] cursor-pointer items-center gap-3 rounded-[12px] border-2 px-4 py-3 font-body text-base transition-colors duration-200 focus-within:ring-2 focus-within:ring-brass/60",
                             s.value === "not-sure" && "sm:col-span-2",
                             on
                               ? "border-forest-base bg-forest-base/[0.05] text-forest-base"
@@ -459,7 +459,7 @@ export default function FunnelForm() {
                         <label
                           key={t.value}
                           className={cn(
-                            "relative flex min-h-[48px] cursor-pointer items-center rounded-[3px] border-2 px-4 py-2.5 font-body text-[15px] transition-colors duration-200 focus-within:ring-2 focus-within:ring-brass/60",
+                            "relative flex min-h-[48px] cursor-pointer items-center rounded-[12px] border-2 px-4 py-2.5 font-body text-[15px] transition-colors duration-200 focus-within:ring-2 focus-within:ring-brass/60",
                             on
                               ? "border-forest-base bg-forest-base text-white"
                               : errors.timeline
@@ -587,7 +587,7 @@ export default function FunnelForm() {
           <p
             id={fid("form-error")}
             role="alert"
-            className="mt-6 rounded-[2px] border border-red-200 bg-red-50 px-4 py-3 font-body text-sm text-red-700"
+            className="mt-6 rounded-[10px] border border-red-200 bg-red-50 px-4 py-3 font-body text-sm text-red-700"
           >
             {serverError}
           </p>
@@ -598,7 +598,7 @@ export default function FunnelForm() {
             type="submit"
             disabled={status === "submitting"}
             aria-busy={status === "submitting"}
-            className="group flex min-h-[54px] w-full items-center justify-center gap-2.5 rounded-[2px] bg-brass px-7 py-3.5 font-display text-base font-semibold text-ink transition-colors duration-200 ease-house hover:bg-brass-dark hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-brass focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-70"
+            className="group flex min-h-[54px] w-full items-center justify-center gap-2.5 rounded-[10px] bg-brass px-7 py-3.5 font-display text-base font-semibold text-ink transition-colors duration-200 ease-house hover:bg-brass-dark hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-brass focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-70"
           >
             {status === "submitting" ? (
               <>
@@ -683,7 +683,7 @@ function TextField({
 
 function Summary({ text, onEdit }: { text: string; onEdit: () => void }) {
   return (
-    <div className="flex items-center justify-between gap-3 rounded-[3px] bg-paper py-1 pl-4 pr-1">
+    <div className="flex items-center justify-between gap-3 rounded-[10px] bg-paper py-1 pl-4 pr-1">
       <p className="min-w-0 truncate font-body text-sm text-ink/75">{text}</p>
       <button
         type="button"

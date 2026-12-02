@@ -65,7 +65,7 @@ export default function FunnelThankYouPage() {
         </div>
 
         <div className="mt-14 text-center">
-          <Button href="/" variant="primary" size="lg" withArrow>
+          <Button href="/" variant="primary" size="lg" radius="sm" className="!rounded-[10px]" withArrow>
             Visit the Pipeco Website
           </Button>
         </div>

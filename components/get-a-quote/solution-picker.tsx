@@ -37,7 +37,7 @@ export default function SolutionPicker() {
               <Reveal key={s.value} preset="fadeUpItem" index={i} className="flex">
                 <article
                   className={cn(
-                    "group flex w-full flex-col overflow-hidden rounded-[4px] border bg-white transition-[border-color,box-shadow] duration-300 ease-house",
+                    "group flex w-full flex-col overflow-hidden rounded-[16px] border bg-white transition-[border-color,box-shadow] duration-300 ease-house",
                     selected
                       ? "border-forest-base shadow-card"
                       : "border-ink/[0.08] hover:border-forest-base/30"
@@ -64,7 +64,7 @@ export default function SolutionPicker() {
                       </div>
                     )}
                     {selected && (
-                      <span className="absolute left-3 top-3 inline-flex items-center gap-1.5 rounded-[2px] bg-forest-base px-2.5 py-1 font-body text-xs font-semibold text-white">
+                      <span className="absolute left-3 top-3 inline-flex items-center gap-1.5 rounded-[10px] bg-forest-base px-2.5 py-1 font-body text-xs font-semibold text-white">
                         <Check className="h-3.5 w-3.5" /> Selected
                       </span>
                     )}
@@ -85,7 +85,7 @@ export default function SolutionPicker() {
                       aria-pressed={selected}
                       aria-label={`Get a quote for ${s.label}`}
                       className={cn(
-                        "mt-6 inline-flex min-h-[48px] items-center justify-between gap-3 rounded-[2px] border px-4 py-3 font-display text-sm font-semibold transition-colors duration-200 ease-house focus:outline-none focus-visible:ring-2 focus-visible:ring-brass focus-visible:ring-offset-2",
+                        "mt-6 inline-flex min-h-[48px] items-center justify-between gap-3 rounded-[10px] border px-4 py-3 font-display text-sm font-semibold transition-colors duration-200 ease-house focus:outline-none focus-visible:ring-2 focus-visible:ring-brass focus-visible:ring-offset-2",
                         selected
                           ? "border-forest-base bg-forest-base text-white hover:bg-forest-dark"
                           : "border-forest-base/20 text-forest-base hover:border-forest-base hover:bg-forest-base hover:text-white"
@@ -105,7 +105,7 @@ export default function SolutionPicker() {
         <Reveal delay={0.1} className="mt-5 lg:mt-6">
           <div
             className={cn(
-              "flex flex-col gap-5 rounded-[4px] border p-6 transition-colors duration-300 md:flex-row md:items-center md:justify-between md:p-7",
+              "flex flex-col gap-5 rounded-[16px] border p-6 transition-colors duration-300 md:flex-row md:items-center md:justify-between md:p-7",
               values.solution === "not-sure"
                 ? "border-forest-base bg-forest-base text-white"
                 : "border-forest-base/15 bg-forest-dark text-white"
@@ -129,7 +129,7 @@ export default function SolutionPicker() {
               type="button"
               onClick={() => selectSolution("not-sure")}
               aria-pressed={values.solution === "not-sure"}
-              className="inline-flex min-h-[48px] shrink-0 items-center justify-center gap-2.5 rounded-[2px] border border-white/30 px-5 py-3 font-display text-sm font-semibold text-white transition-colors duration-200 ease-house hover:border-white/70 hover:bg-white/10 focus:outline-none focus-visible:ring-2 focus-visible:ring-brass focus-visible:ring-offset-2 focus-visible:ring-offset-forest-dark"
+              className="inline-flex min-h-[48px] shrink-0 items-center justify-center gap-2.5 rounded-[10px] border border-white/30 px-5 py-3 font-display text-sm font-semibold text-white transition-colors duration-200 ease-house hover:border-white/70 hover:bg-white/10 focus:outline-none focus-visible:ring-2 focus-visible:ring-brass focus-visible:ring-offset-2 focus-visible:ring-offset-forest-dark"
             >
               Ask for advice
               <ArrowRight className="h-4 w-4" />
