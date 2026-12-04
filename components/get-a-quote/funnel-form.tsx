@@ -85,8 +85,9 @@ const inputCls = (err: boolean) =>
     err ? "border-red-500" : "border-forest-base/20"
   );
 
+/** Bottom edge of the header as currently visible (0 when slid away) + gap. */
 function headerOffset() {
-  return (document.querySelector("header")?.getBoundingClientRect().height ?? 64) + 12;
+  return Math.max(0, document.querySelector("header")?.getBoundingClientRect().bottom ?? 64) + 12;
 }
 
 export default function FunnelForm() {
@@ -443,6 +444,16 @@ export default function FunnelForm() {
                     maxLength={FIELD_LIMITS.location}
                     value={values.location}
                     onChange={(e) => set("location", e.target.value)}
+                    onKeyDown={(e) => {
+                      // Keyboard "Next"/Enter moves on to the timeline choice
+                      // instead of submitting the step half-complete.
+                      if (e.key === "Enter") {
+                        e.preventDefault();
+                        formRef.current
+                          ?.querySelector<HTMLInputElement>('input[name="timeline"]:checked, input[name="timeline"]')
+                          ?.focus();
+                      }
+                    }}
                     aria-invalid={!!errors.location}
                     aria-describedby={describe("location")}
                     className={cn(inputCls(!!errors.location), "mt-2.5")}
@@ -498,7 +509,7 @@ export default function FunnelForm() {
                     maxLength={FIELD_LIMITS.requirements}
                     value={values.requirements}
                     onChange={(e) => set("requirements", e.target.value)}
-                    className={cn(inputCls(false), "mt-2.5 resize-y")}
+                    className={cn(inputCls(false), "mt-2.5 resize-y max-sm:h-[6.5rem]")}
                   />
                 </div>
               </div>

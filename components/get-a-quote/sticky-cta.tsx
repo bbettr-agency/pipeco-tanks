@@ -54,8 +54,8 @@ export default function StickyCta() {
       ref={barRef}
       aria-hidden={!show}
       className={cn(
-        "fixed inset-x-0 bottom-0 z-40 border-t border-white/10 bg-forest-deepest/95 px-4 pt-3 backdrop-blur-sm transition-transform duration-300 ease-house motion-reduce:transition-none md:hidden",
-        "pb-[max(0.75rem,env(safe-area-inset-bottom))]",
+        "fixed inset-x-0 bottom-0 z-40 border-t border-white/10 bg-forest-deepest/95 px-4 pt-2 backdrop-blur-sm transition-transform duration-300 ease-house motion-reduce:transition-none md:hidden",
+        "pb-[max(0.5rem,env(safe-area-inset-bottom))]",
         show ? "translate-y-0" : "translate-y-full"
       )}
     >
@@ -63,11 +63,11 @@ export default function StickyCta() {
         <a
           href={`tel:${funnelContact.phone.replace(/\s+/g, "")}`}
           aria-label={`Call Pipeco on ${funnelContact.phoneDisplay}`}
-          className="flex h-12 w-12 shrink-0 items-center justify-center rounded-[10px] border border-white/25 text-white transition-colors hover:bg-white/10 focus:outline-none focus-visible:ring-2 focus-visible:ring-brass"
+          className="flex h-11 w-11 shrink-0 items-center justify-center rounded-[10px] border border-white/25 text-white transition-colors hover:bg-white/10 focus:outline-none focus-visible:ring-2 focus-visible:ring-brass"
         >
           <Phone className="h-5 w-5" strokeWidth={1.75} />
         </a>
-        <EnquiryButton className="h-12 flex-1">Request a Project Quote</EnquiryButton>
+        <EnquiryButton className="h-11 flex-1">Request a Project Quote</EnquiryButton>
       </div>
     </div>
   );

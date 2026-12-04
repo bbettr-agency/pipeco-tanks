@@ -65,6 +65,18 @@ export function useFunnel(): FunnelContextValue {
   return ctx;
 }
 
+/**
+ * Offset for landing on the form. On phones the header hides while scrolling
+ * down, so a downward jump lands flush; an upward jump (header reappears)
+ * clears the full header height. md+ header is always visible.
+ */
+function enquiryOffset(el: HTMLElement): number {
+  const header = document.querySelector("header")?.getBoundingClientRect().height ?? 64;
+  const mobile = window.matchMedia("(max-width: 767px)").matches;
+  if (!mobile) return header;
+  return el.getBoundingClientRect().top > 0 ? 0 : header;
+}
+
 function prefersReducedMotion(): boolean {
   return (
     typeof window !== "undefined" &&
@@ -122,11 +134,8 @@ export function FunnelProvider({ children }: { children: ReactNode }) {
   const goToEnquiry = useCallback(() => {
     const el = document.getElementById(ENQUIRY_ANCHOR);
     if (!el) return;
-    // Exact offset below the sticky funnel header (independent of the site's
-    // global scroll-padding, which is sized for the larger site header).
-    const header = document.querySelector("header")?.getBoundingClientRect().height ?? 64;
     window.scrollTo({
-      top: el.getBoundingClientRect().top + window.scrollY - header,
+      top: el.getBoundingClientRect().top + window.scrollY - enquiryOffset(el),
       behavior: prefersReducedMotion() ? "auto" : "smooth",
     });
     // Move focus to the form heading for keyboard / screen-reader users.
@@ -191,9 +200,8 @@ export function EnquiryLink({
     (() => {
       const el = document.getElementById(ENQUIRY_ANCHOR);
       if (!el) return;
-      const header = document.querySelector("header")?.getBoundingClientRect().height ?? 64;
       window.scrollTo({
-        top: el.getBoundingClientRect().top + window.scrollY - header,
+        top: el.getBoundingClientRect().top + window.scrollY - enquiryOffset(el),
         behavior: prefersReducedMotion() ? "auto" : "smooth",
       });
     });

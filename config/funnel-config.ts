@@ -29,6 +29,8 @@ export type FunnelSolution = {
   label: string;
   shortLabel: string;
   description: string;
+  /** One-line summary for the compact mobile rows (condensed approved copy). */
+  mobileNote: string;
   /** Null = accurate text-led treatment (no misleading photograph). */
   image: FunnelImg | null;
   alt: string;
@@ -41,6 +43,7 @@ export type FunnelSolution = {
 export const funnelSolutions: FunnelSolution[] = [
   {
     value: "grp",
+    mobileNote: "Lightweight, corrosion-free, potable-water ready.",
     label: "GRP Sectional Water Tanks",
     shortLabel: "GRP tanks",
     description:
@@ -52,6 +55,7 @@ export const funnelSolutions: FunnelSolution[] = [
   },
   {
     value: "pressed-steel",
+    mobileNote: "Robust panel tanks for large bulk storage.",
     label: "Pressed Steel Sectional Tanks",
     shortLabel: "Pressed steel tanks",
     description:
@@ -63,6 +67,7 @@ export const funnelSolutions: FunnelSolution[] = [
   },
   {
     value: "stainless",
+    mobileNote: "Hygienic and corrosion-resistant for demanding duty.",
     label: "Stainless Steel Sectional Tanks",
     shortLabel: "Stainless steel tanks",
     description:
@@ -77,6 +82,7 @@ export const funnelSolutions: FunnelSolution[] = [
   },
   {
     value: "turnkey",
+    mobileNote: "Foundations, steel stands, supply and installation.",
     label: "Turnkey Installations",
     shortLabel: "Turnkey installation",
     description:
@@ -88,6 +94,7 @@ export const funnelSolutions: FunnelSolution[] = [
   },
   {
     value: "not-sure",
+    mobileNote: "We’ll help you choose and size the right tank.",
     label: "I’m not sure – I need assistance",
     shortLabel: "Not sure – need advice",
     description:
@@ -137,6 +144,8 @@ export const funnelHero = {
   headline: "Sectional water tanks.",
   headlineAccent: "Engineered for your project.",
   body: "GRP, pressed steel and stainless steel sectional water tanks – supplied and installed across South Africa with complete turnkey solutions.",
+  /** Mobile: one line, so the tank photo and CTA lead. */
+  mobileBody: "GRP, pressed steel and stainless steel – supplied and installed across South Africa.",
   cta: "Request a Project Quote",
   /** Genuine Pipeco GRP sectional tank on its concrete plinth. */
   image: { name: "hero-grp-tank", widths: [828, 1600] } as FunnelImg,
@@ -167,22 +176,27 @@ export const trustPillars = [
 export const funnelIndustries = [
   {
     name: "Mining",
+    short: "Process & potable water, refuge chambers",
     note: "Bulk process and potable water, plus specialised underground refuge chambers for active sites.",
   },
   {
     name: "Commercial & industrial",
+    short: "Process, cooling & wash-down water",
     note: "Process, cooling, wash-down and potable storage for plants, factories and developments.",
   },
   {
     name: "Infrastructure & municipal",
+    short: "Reservoirs & bulk water schemes",
     note: "Reservoirs and bulk storage for water schemes, towns and public infrastructure.",
   },
   {
     name: "Fire-water storage",
+    short: "Dedicated fire-reserve tanks",
     note: "Dedicated fire-reserve tanks, sized to your fire design.",
   },
   {
     name: "Agriculture",
+    short: "Irrigation & livestock water",
     note: "Irrigation reserves and livestock water storage.",
   },
 ] as const;

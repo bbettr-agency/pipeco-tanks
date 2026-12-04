@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { Phone } from "lucide-react";
 import { usePathname } from "next/navigation";
+import { useEffect, useRef, useState } from "react";
 
 import Container from "@/components/layout/container";
 import { FUNNEL_PATH, funnelContact } from "@/config/funnel-config";
@@ -17,8 +18,38 @@ import EnquiryButton from "./cta";
 export default function FunnelHeader() {
   const onFunnel = usePathname() === FUNNEL_PATH;
 
+  // Phones only: slide the header away while scrolling down (so it never
+  // competes with the sticky quote bar) and bring it back on any scroll up.
+  // Transform-only, so there is no layout shift; rAF-throttled with a small
+  // dead-zone so it does not flicker on tiny scroll jitter.
+  const [hidden, setHidden] = useState(false);
+  const lastY = useRef(0);
+  useEffect(() => {
+    let raf = 0;
+    const onScroll = () => {
+      if (raf) return;
+      raf = requestAnimationFrame(() => {
+        raf = 0;
+        const y = window.scrollY;
+        const dy = y - lastY.current;
+        if (y < 120) setHidden(false);
+        else if (dy > 8) setHidden(true);
+        else if (dy < -8) setHidden(false);
+        if (Math.abs(dy) > 8 || y < 120) lastY.current = y;
+      });
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      cancelAnimationFrame(raf);
+    };
+  }, []);
+
   return (
-    <header className="sticky top-0 z-50 border-b border-ink/[0.06] bg-white/95 shadow-header backdrop-blur-sm supports-[backdrop-filter]:bg-white/90">
+    <header
+      data-hidden={hidden || undefined}
+      className="sticky top-0 z-50 border-b transition-transform duration-300 ease-house motion-reduce:transition-none max-md:data-[hidden]:-translate-y-full border-ink/[0.06] bg-white/95 shadow-header backdrop-blur-sm supports-[backdrop-filter]:bg-white/90"
+    >
       <Container className="flex h-16 items-center justify-between gap-4 md:h-20">
         <Image
           src="/brand/pipeco-logo.png"

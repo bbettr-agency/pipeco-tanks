@@ -19,10 +19,10 @@ export default function EnquirySection() {
       aria-labelledby="enquiry-heading"
       className="bg-forest-deepest text-white"
     >
-      <div className="mx-auto w-full max-w-7xl px-4 py-14 sm:px-6 md:py-24 lg:px-10">
-        <div className="grid gap-9 lg:grid-cols-12 lg:gap-14">
+      <div className="mx-auto w-full max-w-7xl px-4 pb-14 pt-10 sm:px-6 sm:py-14 md:py-24 lg:px-10">
+        <div className="grid gap-6 sm:gap-9 lg:grid-cols-12 lg:gap-14">
           <div className="px-2 text-center sm:px-0 lg:col-span-5 lg:pt-6 lg:text-left">
-            <div className="mb-5 flex items-center justify-center gap-3 lg:justify-start">
+            <div className="mb-3 flex items-center justify-center gap-3 sm:mb-5 lg:justify-start">
               <span aria-hidden className="h-px w-10 bg-brass" />
               <span className="font-body text-sm font-medium text-sage">Project enquiry</span>
             </div>
@@ -34,7 +34,10 @@ export default function EnquirySection() {
             >
               Request a project quote.
             </h2>
-            <p className="mx-auto mt-5 max-w-md font-body text-[17px] leading-7 text-white/75 md:text-lg md:leading-8 lg:mx-0">
+            <p className="mx-auto mt-3 max-w-md font-body text-base leading-6 text-white/75 sm:hidden">
+              Three short steps – your contact details come last.
+            </p>
+            <p className="mx-auto mt-5 hidden max-w-md font-body text-[17px] leading-7 text-white/75 sm:block md:text-lg md:leading-8 lg:mx-0">
               Three short steps. Tell us what you need and where, and our team will
               be in touch to discuss your project.
             </p>

@@ -109,8 +109,19 @@ function ConsentBanner({
       aria-live="polite"
       className="fixed inset-x-0 bottom-0 z-[70] border-t border-white/10 bg-forest-deepest/95 backdrop-blur-sm"
     >
-      <div className="mx-auto flex max-w-5xl flex-col gap-4 px-5 py-5 sm:px-6 md:flex-row md:items-center md:justify-between">
-        <p className="max-w-2xl font-body text-sm leading-6 text-white/80">
+      {/* Mobile: compact (short copy, side-by-side equal buttons, safe-area
+          aware) so it never sits over the primary hero CTA. md+: unchanged. */}
+      <div className="mx-auto flex max-w-5xl flex-col gap-3 px-4 pb-[max(0.875rem,env(safe-area-inset-bottom))] pt-3.5 sm:px-6 md:flex-row md:items-center md:justify-between md:gap-4 md:py-5">
+        <p className="font-body text-sm leading-[1.35rem] text-white/85 md:hidden">
+          Advertising cookies (Meta Pixel) are only set if you accept.{" "}
+          <Link
+            href="/privacy-policy"
+            className="font-medium text-brass-light underline underline-offset-4 hover:text-white"
+          >
+            Privacy &amp; Cookie Policy
+          </Link>
+        </p>
+        <p className="hidden max-w-2xl font-body text-sm leading-6 text-white/80 md:block">
           We use cookies to measure quotation enquiries and for advertising
           (including the Meta Pixel). These are only set if you accept — the site
           and the quote form work either way. See our{" "}
@@ -122,18 +133,18 @@ function ConsentBanner({
           </Link>
           .
         </p>
-        <div className="flex shrink-0 gap-3">
+        <div className="grid shrink-0 grid-cols-2 gap-2.5 md:flex md:gap-3">
           <button
             type="button"
             onClick={onReject}
-            className="rounded-[2px] border border-white/25 px-5 py-2.5 font-display text-sm font-semibold text-white transition-colors duration-200 ease-house hover:border-white/60 hover:bg-white/10 focus:outline-none focus-visible:ring-2 focus-visible:ring-brass focus-visible:ring-offset-2 focus-visible:ring-offset-forest-deepest"
+            className="rounded-[2px] border border-white/25 px-5 py-2.5 max-md:min-h-[44px] max-md:rounded-[10px] font-display text-sm font-semibold text-white transition-colors duration-200 ease-house hover:border-white/60 hover:bg-white/10 focus:outline-none focus-visible:ring-2 focus-visible:ring-brass focus-visible:ring-offset-2 focus-visible:ring-offset-forest-deepest"
           >
             Reject
           </button>
           <button
             type="button"
             onClick={onAccept}
-            className="rounded-[2px] bg-brass px-5 py-2.5 font-display text-sm font-semibold text-ink transition-colors duration-200 ease-house hover:bg-brass-dark hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-brass focus-visible:ring-offset-2 focus-visible:ring-offset-forest-deepest"
+            className="rounded-[2px] bg-brass px-5 py-2.5 max-md:min-h-[44px] max-md:rounded-[10px] font-display text-sm font-semibold text-ink transition-colors duration-200 ease-house hover:bg-brass-dark hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-brass focus-visible:ring-offset-2 focus-visible:ring-offset-forest-deepest"
           >
             Accept
           </button>

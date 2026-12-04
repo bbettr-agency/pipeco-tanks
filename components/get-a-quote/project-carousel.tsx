@@ -17,10 +17,19 @@ export default function ProjectCarousel({ className }: { className?: string }) {
   const [active, setActive] = useState(0);
   const total = funnelProjects.length;
 
+  // Distance between slide starts (slide width + gap) — slides are narrower
+  // than the track so the next photo peeks in.
+  function step(el: HTMLDivElement): number {
+    const first = el.children[0] as HTMLElement | undefined;
+    const second = el.children[1] as HTMLElement | undefined;
+    return first && second ? second.offsetLeft - first.offsetLeft : el.clientWidth;
+  }
+
   function onScroll() {
     const el = track.current;
     if (!el) return;
-    const i = Math.round(el.scrollLeft / el.clientWidth);
+    const max = el.scrollWidth - el.clientWidth;
+    const i = el.scrollLeft >= max - 2 ? total - 1 : Math.round(el.scrollLeft / step(el));
     if (i !== active) setActive(i);
   }
 
@@ -28,7 +37,7 @@ export default function ProjectCarousel({ className }: { className?: string }) {
     const el = track.current;
     if (!el) return;
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    el.scrollTo({ left: i * el.clientWidth, behavior: reduce ? "auto" : "smooth" });
+    el.scrollTo({ left: i * step(el), behavior: reduce ? "auto" : "smooth" });
   }
 
   return (
@@ -36,17 +45,17 @@ export default function ProjectCarousel({ className }: { className?: string }) {
       <div
         ref={track}
         onScroll={onScroll}
-        className="flex snap-x snap-mandatory overflow-x-auto [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+        className="-mx-6 flex snap-x snap-mandatory gap-3 overflow-x-auto scroll-px-6 px-6 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
       >
         {funnelProjects.map((p, i) => (
           <figure
             key={p.img.name}
-            className="w-full shrink-0 snap-center"
+            className="w-[86%] shrink-0 snap-start"
             aria-roledescription="slide"
             aria-label={`${i + 1} of ${total}`}
           >
             <div className="relative aspect-[4/3] overflow-hidden rounded-[16px] bg-shell">
-              <FunnelImage img={p.img} alt={p.alt} sizes="100vw" />
+              <FunnelImage img={p.img} alt={p.alt} sizes="86vw" />
             </div>
             <figcaption className="mt-3 font-body text-sm text-graphite">{p.caption}</figcaption>
           </figure>

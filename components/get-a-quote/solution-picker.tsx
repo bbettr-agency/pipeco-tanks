@@ -3,7 +3,7 @@
 import { ArrowRight, Check, MessageCircleQuestion } from "lucide-react";
 
 import Container from "@/components/layout/container";
-import SectionIntro from "@/components/ui/section-intro";
+import FunnelIntro from "./funnel-intro";
 import { Reveal } from "@/engine/motion";
 import { funnelSolutions } from "@/config/funnel-config";
 import { cn } from "@/utils/cn";
@@ -21,16 +21,93 @@ export default function SolutionPicker() {
 
   return (
     <section className="bg-paper">
-      <Container className="py-16 md:py-28">
+      <Container className="py-12 sm:py-16 md:py-28">
         <Reveal>
-          <SectionIntro
+          <FunnelIntro
             overline="Products & solutions"
             title="Find the right solution for your project."
             description="Choose what you have in mind and we’ll start your enquiry with it – or tell us you’re not sure and we’ll advise."
           />
         </Reveal>
 
-        <div className="mt-10 grid gap-4 sm:grid-cols-2 sm:gap-5 md:mt-12 lg:grid-cols-4 lg:gap-6">
+        {/* Phones: compact selectable rows — every option visible in about one
+            screen. The whole row is the tap target. */}
+        <ul className="mt-7 space-y-3 sm:hidden">
+          {funnelSolutions.map((s, i) => {
+            const selected = values.solution === s.value;
+            const guide = s.value === "not-sure";
+            return (
+              <li key={s.value}>
+                <button
+                  type="button"
+                  onClick={() => selectSolution(s.value)}
+                  aria-pressed={selected}
+                  aria-label={guide ? "Ask for advice – I’m not sure which tank I need" : `Get a quote for ${s.label}`}
+                  className={cn(
+                    "flex min-h-[104px] w-full items-center gap-3.5 rounded-[16px] border p-2.5 pr-3.5 text-left transition-[border-color,box-shadow,background-color] duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-brass focus-visible:ring-offset-2 focus-visible:ring-offset-paper",
+                    guide
+                      ? "border-transparent bg-forest-dark text-white"
+                      : selected
+                        ? "border-forest-base bg-white shadow-card ring-1 ring-forest-base"
+                        : "border-ink/[0.08] bg-white active:border-forest-base/40"
+                  )}
+                >
+                  <span className="relative h-[84px] w-[84px] shrink-0 overflow-hidden rounded-[12px] bg-shell">
+                    {s.image ? (
+                      <FunnelImage img={{ name: `${s.image.name}-thumb`, widths: [320] }} alt="" sizes="84px" />
+                    ) : guide ? (
+                      <span className="absolute inset-0 flex items-center justify-center bg-forest-base">
+                        <MessageCircleQuestion className="h-8 w-8 text-sage" strokeWidth={1.5} />
+                      </span>
+                    ) : (
+                      // Text-led stainless treatment — no misleading photograph.
+                      <span className="absolute inset-0 flex flex-col justify-end bg-forest-base p-2.5">
+                        <span aria-hidden className="h-px w-6 bg-brass" />
+                        <span className="mt-1.5 font-display text-[13px] font-bold leading-tight text-white">
+                          Stainless steel
+                        </span>
+                      </span>
+                    )}
+                  </span>
+                  <span className="min-w-0 flex-1">
+                    {!guide && (
+                      <span className="block font-display text-xs font-semibold tabular-nums text-brass-dark">
+                        {String(i + 1).padStart(2, "0")}
+                      </span>
+                    )}
+                    <span
+                      className={cn(
+                        "block font-display text-[17px] font-bold leading-[1.2] tracking-tight [text-wrap:balance]",
+                        guide ? "text-white" : "text-forest-base",
+                        !guide && "mt-0.5"
+                      )}
+                    >
+                      {guide ? "Not sure? Get expert advice" : s.label}
+                    </span>
+                    <span className={cn("mt-1 block font-body text-sm leading-5", guide ? "text-white/70" : "text-graphite")}>
+                      {s.mobileNote}
+                    </span>
+                  </span>
+                  <span
+                    aria-hidden
+                    className={cn(
+                      "flex h-9 w-9 shrink-0 items-center justify-center rounded-full border transition-colors",
+                      selected
+                        ? "border-forest-base bg-forest-base text-white"
+                        : guide
+                          ? "border-white/30 text-white"
+                          : "border-forest-base/20 text-forest-base"
+                    )}
+                  >
+                    {selected ? <Check className="h-4 w-4" strokeWidth={2.5} /> : <ArrowRight className="h-4 w-4" />}
+                  </span>
+                </button>
+              </li>
+            );
+          })}
+        </ul>
+
+        <div className="mt-10 hidden gap-4 sm:grid sm:grid-cols-2 sm:gap-5 md:mt-12 lg:grid-cols-4 lg:gap-6">
           {cards.map((s, i) => {
             const selected = values.solution === s.value;
             return (
@@ -102,7 +179,7 @@ export default function SolutionPicker() {
         </div>
 
         {/* Not sure — full-width, text-led */}
-        <Reveal delay={0.1} className="mt-5 lg:mt-6">
+        <Reveal delay={0.1} className="mt-5 hidden sm:block lg:mt-6">
           <div
             className={cn(
               "flex flex-col gap-5 rounded-[16px] border p-6 transition-colors duration-300 md:flex-row md:items-center md:justify-between md:p-7",
