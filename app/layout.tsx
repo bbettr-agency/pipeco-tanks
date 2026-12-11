@@ -1,7 +1,7 @@
 import "./globals.css";
 import type { Metadata } from "next";
 import { Suspense } from "react";
-import { Archivo, IBM_Plex_Sans } from "next/font/google";
+import localFont from "next/font/local";
 
 import { createMetadata } from "@/lib/metadata";
 import { organizationSchema } from "@/lib/schema";
@@ -12,18 +12,30 @@ import { ConsentProvider } from "@/components/analytics/consent";
 import MetaPixel from "@/components/analytics/meta-pixel";
 import HideOnFunnel from "@/components/layout/hide-on-funnel";
 
-const display = Archivo({
-  subsets: ["latin"],
+/*
+ * Self-hosted fonts (SIL Open Font License — see app/fonts/OFL-*.txt).
+ *
+ * These are the exact latin variable-weight WOFF2 files Google Fonts serves for
+ * the previous next/font/google config (Archivo v25, IBM Plex Sans v23), so the
+ * typography, weights, CSS variables, display strategy and preloading are
+ * unchanged. Self-hosting removes the build-time fetch from Google Fonts, whose
+ * response format made `next/font/google` (Next 14.2) crash on Vercel builds.
+ * Weight ranges match exactly what the site requested from Google.
+ */
+const display = localFont({
+  src: "./fonts/archivo-latin-wght.woff2",
   variable: "--font-display",
   display: "swap",
-  weight: ["500", "600", "700", "800"],
+  weight: "500 800",
+  style: "normal",
 });
 
-const body = IBM_Plex_Sans({
-  subsets: ["latin"],
+const body = localFont({
+  src: "./fonts/ibm-plex-sans-latin-wght.woff2",
   variable: "--font-body",
   display: "swap",
-  weight: ["400", "500", "600"],
+  weight: "400 600",
+  style: "normal",
 });
 
 export const metadata: Metadata = createMetadata();
