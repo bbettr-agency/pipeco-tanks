@@ -5,6 +5,7 @@ import { Facebook, Instagram } from "lucide-react";
 import Container from "@/components/layout/container";
 import { CookiePreferences } from "@/components/analytics/consent";
 import { siteConfig } from "@/config/site-config";
+import GoogleFavoritesLink from "@/components/ui/google-favorites-link";
 
 const telHref = `tel:${siteConfig.phone.replace(/\s/g, "")}`;
 const waHref = `https://wa.me/${siteConfig.whatsapp}`;
@@ -152,8 +153,17 @@ export default function SiteFooter() {
           </div>
         </div>
 
+        {/* Google Search favorites — quiet, opt-in, no third-party script */}
+        <div className="mt-14 flex flex-col gap-4 rounded-[2px] border border-white/10 px-5 py-5 sm:flex-row sm:items-center sm:justify-between sm:px-6">
+          <p className="max-w-xl font-body text-sm leading-6 text-white/65">
+            Search on Google? Add {siteConfig.shortName} to your Google favorites to find
+            our site more easily in your results.
+          </p>
+          <GoogleFavoritesLink />
+        </div>
+
         {/* Bottom bar */}
-        <div className="mt-14 flex flex-col gap-6 border-t border-white/10 pt-7 text-sm text-white/45 lg:flex-row lg:items-center lg:justify-between">
+        <div className="mt-10 flex flex-col gap-6 border-t border-white/10 pt-7 text-sm text-white/45 lg:flex-row lg:items-center lg:justify-between">
           <p>
             © {year} {siteConfig.businessName}. All rights reserved.
           </p>
