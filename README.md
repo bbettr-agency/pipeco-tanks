@@ -142,3 +142,19 @@ git push origin homepage      # → Vercel preview deployment
       hours, nameable projects, the mining refuge-chamber survival figure).
 - [ ] Decide the production domain / go-live plan (no DNS change made yet).
 - [ ] Final client review sign-off.
+
+## Images (static, no Vercel image optimisation)
+
+All site photographs are served as pre-generated responsive WebP files from
+`/public/img` — nothing goes through Vercel's `/_next/image` optimiser.
+
+To add or replace a photograph:
+
+1. Put the file in `public/images/...` (or `assets/image-originals/...` for large
+   masters that should not be deployed) and reference its `/images/...` path as usual.
+2. Run `npm run images` (generates the variants and `lib/image-manifest*.json`).
+3. Commit `public/img/` and the manifests.
+
+`npm run build` runs `npm run images:check` first and fails if any referenced image
+is missing, stale or has wrong dimensions. Use `components/ui/static-image.tsx`
+(not `next/image`) in components. Quality per image is set in `scripts/images/config.mjs`.

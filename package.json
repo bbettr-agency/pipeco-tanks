@@ -2,12 +2,15 @@
   "name": "pipeco-tanks",
   "version": "0.1.0",
   "private": true,
-  "description": "Pipeco Tanks South Africa — sectional water tank manufacturer website",
+  "description": "Pipeco Tanks South Africa \u2014 sectional water tank manufacturer website",
   "scripts": {
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint"
+    "lint": "next lint",
+    "images": "node scripts/images/generate.mjs",
+    "images:check": "node scripts/images/validate.mjs",
+    "prebuild": "node scripts/images/validate.mjs"
   },
   "dependencies": {
     "lucide-react": "^0.460.0",
@@ -24,6 +27,7 @@
     "eslint": "^8.0.0",
     "eslint-config-next": "^14.2.0",
     "postcss": "^8.4.0",
+    "sharp": "0.33.5",
     "tailwindcss": "^3.4.0",
     "typescript": "^5.4.0"
   }

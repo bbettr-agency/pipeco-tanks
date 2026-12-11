@@ -1,4 +1,4 @@
-import Image from "next/image";
+import Image from "@/components/ui/static-image";
 import { ImageIcon } from "lucide-react";
 import type { ImageSlot } from "@/config/image-config";
 import { cn } from "@/utils/cn";

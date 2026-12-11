@@ -1,5 +1,5 @@
 import Link from "next/link";
-import Image from "next/image";
+import Image from "@/components/ui/static-image";
 import { Facebook, Instagram } from "lucide-react";
 
 import Container from "@/components/layout/container";
